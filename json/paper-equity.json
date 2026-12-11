@@ -1,32 +1,7 @@
 {
   "start_date": "2026-04-22",
-  "as_of": "2026-12-04T01:00:00+00:00",
+  "as_of": "2026-12-11T01:00:00+00:00",
   "snapshots": [
-    {
-      "date": "2026-09-14",
-      "equity": 5662.72,
-      "spy_equity": 5362.97
-    },
-    {
-      "date": "2026-09-15",
-      "equity": 5647.63,
-      "spy_equity": 5338.38
-    },
-    {
-      "date": "2026-09-16",
-      "equity": 5769.03,
-      "spy_equity": 5314.83
-    },
-    {
-      "date": "2026-09-17",
-      "equity": 5830.24,
-      "spy_equity": 5375.1
-    },
-    {
-      "date": "2026-09-18",
-      "equity": 6100.97,
-      "spy_equity": 5382.02
-    },
     {
       "date": "2026-09-21",
       "equity": 6222.74,
@@ -301,18 +276,43 @@
       "date": "2026-12-04",
       "equity": 5445.68,
       "spy_equity": 5144.53
+    },
+    {
+      "date": "2026-12-07",
+      "equity": 5500.82,
+      "spy_equity": 5095.49
+    },
+    {
+      "date": "2026-12-08",
+      "equity": 5456.52,
+      "spy_equity": 5118.25
+    },
+    {
+      "date": "2026-12-09",
+      "equity": 5443.48,
+      "spy_equity": 5121.0
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 5391.79,
+      "spy_equity": 4970.85
+    },
+    {
+      "date": "2026-12-11",
+      "equity": 5254.94,
+      "spy_equity": 4983.5
     }
   ],
   "positions": [
-    "ACN",
     "ADP",
     "AMGN",
-    "BBY",
-    "BDX",
-    "BIIB",
+    "DD",
+    "DIS",
+    "GILD",
     "MA",
-    "REGN",
-    "TGT",
-    "TMO"
+    "PYPL",
+    "TMO",
+    "ULTA",
+    "V"
   ]
 }
