@@ -22,9 +22,11 @@ test.describe('paper-equity.json integrity', () => {
   });
 
   test('retains every snapshot, not a rolling window', () => {
-    // 98 trading days recovered from git history, 2026-04-22 -> 2026-09-11.
+    // 163 trading days recovered from git history, 2026-04-22 -> 2026-12-11
+    // (first restored 2026-09-15; re-trimmed because nox-4 kept running the
+    // pre-fix 60-day publisher until 2026-12-18).
     // This must only ever grow. A drop means the publisher trimmed again.
-    expect(snaps.length).toBeGreaterThanOrEqual(98);
+    expect(snaps.length).toBeGreaterThanOrEqual(163);
   });
 
   test('snapshots are unique and in ascending date order', () => {

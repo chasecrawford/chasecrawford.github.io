@@ -38,11 +38,11 @@ test.describe('equity panel', () => {
 
   test('each range button re-windows against the newest snapshot', async ({ page }) => {
     await openResults(page);
-    // 30, 60, 30 -- openResults() already leaves __equityDays at FULL from
+    // 30, 90, 30 -- openResults() already leaves __equityDays at FULL from
     // the initial render, so ending back on FULL here would pass even if the
     // button click did nothing at all. Ending on a re-click of 30 proves each
     // click actually re-renders.
-    for (const days of [30, 60, 30]) {
+    for (const days of [30, 90, 30]) {
       await page.evaluate(() => { window.__equityDays = undefined; });
       await page.locator(`#equityToggle button[data-days="${days}"]`).click();
       await page.waitForFunction((d) => window.__equityDays === d, days);
@@ -53,10 +53,10 @@ test.describe('equity panel', () => {
     }
   });
 
-  test('the range toggle offers 30D, 60D and FULL, with no 7D window', async ({ page }) => {
+  test('the range toggle offers 30D, 90D and FULL, with no 7D window', async ({ page }) => {
     await openResults(page);
     const labels = await page.locator('#equityToggle button[data-days]').allTextContents();
-    expect(labels).toEqual(['30D', '60D', 'FULL']);
+    expect(labels).toEqual(['30D', '90D', 'FULL']);
   });
 
   test('opens on FULL, so the oldest snapshot is visible without touching the controls', async ({ page }) => {
@@ -85,8 +85,8 @@ test.describe('equity panel', () => {
     expect(points).toHaveLength(3);
 
     // and a fixed window still clips it, which is what FULL exists to avoid
-    await page.locator('#equityToggle button[data-days="60"]').click();
-    await page.waitForFunction(() => window.__equityDays === 60);
+    await page.locator('#equityToggle button[data-days="90"]').click();
+    await page.waitForFunction(() => window.__equityDays === 90);
     await expect(page.locator('#equityOpen')).toHaveText(usd2(5400));
   });
 
@@ -184,7 +184,7 @@ test.describe('equity panel', () => {
   });
 
   test('switching to a too-small window clears hi/lo labels left over from a larger one', async ({ page }) => {
-    // Two snapshots 40 days apart: both are inside the 60D cutoff (>=2
+    // Two snapshots 40 days apart: both are inside the 90D and FULL windows (>=2
     // points, chart renders) but only the newest is inside the 30D cutoff
     // (<2 points, empty-state branch).
     const payload = {
@@ -199,7 +199,7 @@ test.describe('equity panel', () => {
     await page.route('**/json/paper-equity.json', (r) => r.fulfill({ json: payload }));
     await page.goto('/index.html');
     await dismissBoot(page);
-    await openResults(page); // default 60D — both points render, hi/lo populated
+    await openResults(page); // default FULL — both points render, hi/lo populated
 
     await expect(page.locator('#equityHi')).toHaveText('$5,500');
     await expect(page.locator('#equityLo')).toHaveText('$5,000');
