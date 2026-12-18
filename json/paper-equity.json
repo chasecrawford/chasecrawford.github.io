@@ -1,6 +1,6 @@
 {
   "start_date": "2026-04-22",
-  "as_of": "2026-12-11T01:00:00+00:00",
+  "as_of": "2026-12-18T01:00:00+00:00",
   "snapshots": [
     {
       "date": "2026-04-22",
@@ -816,18 +816,43 @@
       "date": "2026-12-11",
       "equity": 5254.94,
       "spy_equity": 4983.5
+    },
+    {
+      "date": "2026-12-14",
+      "equity": 5214.07,
+      "spy_equity": 4927.96
+    },
+    {
+      "date": "2026-12-15",
+      "equity": 5181.44,
+      "spy_equity": 4865.36
+    },
+    {
+      "date": "2026-12-16",
+      "equity": 5063.75,
+      "spy_equity": 4918.92
+    },
+    {
+      "date": "2026-12-17",
+      "equity": 5091.66,
+      "spy_equity": 5081.36
+    },
+    {
+      "date": "2026-12-18",
+      "equity": 5119.3,
+      "spy_equity": 5139.66
     }
   ],
   "positions": [
-    "ADP",
     "AMGN",
-    "DD",
-    "DIS",
-    "GILD",
-    "MA",
-    "PYPL",
+    "BIIB",
+    "CHTR",
+    "DHR",
+    "ICE",
+    "ILMN",
+    "REGN",
+    "SHOP",
     "TMO",
-    "ULTA",
-    "V"
+    "ULTA"
   ]
 }
